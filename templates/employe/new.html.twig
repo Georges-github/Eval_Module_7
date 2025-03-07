@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Employe{% endblock %}
+
+{% block body %}
+    <h1>Nouvel employé</h1>
+
+    {{ include('employe/_form.html.twig') }}
+
+    <a href="{{ path('app_employe_index') }}" class="btn btn-primary btn-small mt-2 mb-5">Retour à la liste</a>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Employe{% endblock %}
+
+{% block body %}
+    <h1>Employe</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ employe.id }}</td>
+            </tr>
+            <tr>
+                <th>Prenom</th>
+                <td>{{ employe.prenom }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ employe.nom }}</td>
+            </tr>
+            <tr>
+                <th>Telephone</th>
+                <td>{{ employe.telephone }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ employe.email }}</td>
+            </tr>
+            <tr>
+                <th>Adresse</th>
+                <td>{{ employe.adresse }}</td>
+            </tr>
+            <tr>
+                <th>Poste</th>
+                <td>{{ employe.poste }}</td>
+            </tr>
+            <tr>
+                <th>Salaire</th>
+                <td>{{ employe.salaire }} €</td>
+            </tr>
+            <tr>
+                <th>Date de naissance</th>
+                <td>{{ employe.dtNaissance ? employe.dtNaissance|date('Y-m-d') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Isactive</th>
+                <td>{{ employe.isactive ? 'Yes' : 'No' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_employe_index') }}" class="btn btn-primary btn-small">Retour à la liste</a>
+
+    <a href="{{ path('app_employe_edit', {'id': employe.id}) }}" class="btn btn-primary btn-small">Editer</a>
+
+    {{ include('employe/_delete_form.html.twig') }}
+{% endblock %}

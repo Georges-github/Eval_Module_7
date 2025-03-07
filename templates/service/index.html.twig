@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Service index{% endblock %}
+
+{% block body %}
+    <h1>Liste des services</h1>
+
+    <a href="{{ path('app_service_new') }}" class="btn btn-primary btn-small mb-3">Nouveau service</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Insertion</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for service in services %}
+            <tr>
+                <td>{{ service.id }}</td>
+                <td>{{ service.nom }}</td>
+                <td>{{ service.description }}</td>
+                <td>{{ service.dtCreation ? service.dtCreation|date('d/m/Y H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_service_show', {'id': service.id}) }}" class="btn btn-primary btn-small">Voir</a>
+                    <a href="{{ path('app_service_edit', {'id': service.id}) }}" class="btn btn-primary btn-small">Editer</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

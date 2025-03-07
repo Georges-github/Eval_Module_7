@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Employés et leurs services{% endblock %}
+
+{% block body %}
+    <h2 class="mb-4">Nos services et leurs employés</h2>
+
+        {% for service in services %}
+            <h4 class="mt-3 ps-3 rounded">{{ service.nom }}</h4>
+
+            <p class="ms-5 fst-italic fw-semibold">{{ service.description }}</p>
+
+            <ul>
+                {% for employe in employes %}
+                    {% if employe.service.id == service.id %}
+                        <li>{{ employe.prenom }} {{ employe.nom }} - {{ employe.poste }}</li>
+                    {% endif %}
+                {% else %}
+                    <li>Aucun employé dans ce service</li>
+                {% endfor %}
+            </ul>
+
+        {% else %}
+            <li>Aucun service disponible</li>
+        {% endfor %}
+
+
+    {# <h2>Nos employés</h2>
+    <ul>
+        {% for employe in employes %}
+            <li>{{ employe.prenom }} {{ employe.nom }} - {{ employe.poste }}</li>
+        {% else %}
+            <li>Aucun employé disponible</li>
+        {% endfor %}
+    </ul> #}
+{% endblock %}

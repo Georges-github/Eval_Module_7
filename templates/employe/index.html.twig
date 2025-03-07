@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Employe index{% endblock %}
+
+{% block body %}
+    <h1>Liste des employés</h1>
+
+    <a href="{{ path('app_employe_new') }}" class="btn btn-primary btn-small mb-3">Nouvel employé</a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Prénom</th>
+                <th>Nom</th>
+                <th>Téléphone</th>
+                <th>Courriel</th>
+                <th>Adresse</th>
+                <th>Poste</th>
+                <th>Salaire</th>
+                <th>Naissance</th>
+                <th>Actif</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for employe in employes %}
+            <tr>
+                <td>{{ employe.id }}</td>
+                <td>{{ employe.prenom }}</td>
+                <td>{{ employe.nom }}</td>
+                <td>{{ employe.telephone }}</td>
+                <td>{{ employe.email }}</td>
+                <td>{{ employe.adresse }}</td>
+                <td>{{ employe.poste }}</td>
+                <td>{{ employe.salaire }} €</td>
+                <td>{{ employe.dtNaissance ? employe.dtNaissance|date('d/m/Y') : '' }}</td>
+                <td>{{ employe.isactive ? 'Yes' : 'No' }}</td>
+                <td class="d-flex flex-column">
+                    <a href="{{ path('app_employe_show', {'id': employe.id}) }}" class="btn btn-primary btn-small">Voir</a>
+                    <a href="{{ path('app_employe_edit', {'id': employe.id}) }}" class="btn btn-primary btn-small mt-2">Editer</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="11">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}
